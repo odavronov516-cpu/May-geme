@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raqamni top!</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 420px;
+      margin: 60px auto;
+      padding: 20px;
+      text-align: center;
+      background: #f2f5fa;
+    }
+    main {
+      background: white;
+      padding: 28px 20px;
+      border-radius: 16px;
+      box-shadow: 0 4px 18px #00000012;
+    }
+    input, button {
+      font-size: 16px;
+      padding: 10px 14px;
+      margin: 6px;
+    }
+    button { cursor: pointer; }
+    #result { min-height: 28px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Raqamni top!</h1>
+    <p>1 dan 10 gacha raqam kiriting:</p>
+    <input id="guess" type="number" min="1" max="10" inputmode="numeric">
+    <button onclick="check()">Tekshirish</button>
+    <h3 id="result" aria-live="polite"></h3>
+    <button onclick="restart()">Qayta o‘ynash</button>
+  </main>
+
+  <script>
+    let secret = Math.floor(Math.random() * 10) + 1;
+
+    function check() {
+      const input = document.getElementById("guess");
+      const result = document.getElementById("result");
+      const number = Number(input.value);
+
+      if (input.value === "" || number < 1 || number > 10) {
+        result.innerText = "1 dan 10 gacha raqam kiriting.";
+      } else if (number === secret) {
+        result.innerText = "Tabriklayman! Siz topdingiz!";
+      } else if (number < secret) {
+        result.innerText = "Kattaroq raqam kiriting!";
+      } else {
+        result.innerText = "Kichikroq raqam kiriting!";
+      }
+    }
+
+    function restart() {
+      secret = Math.floor(Math.random() * 10) + 1;
+      document.getElementById("guess").value = "";
+      document.getElementById("result").innerText = "";
+    }
+  </script>
+</body>
+</html>
